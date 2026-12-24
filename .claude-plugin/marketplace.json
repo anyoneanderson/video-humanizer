@@ -1,0 +1,13 @@
+{
+  "name": "video-humanizer-marketplace",
+  "owner": {
+    "name": "T. Anderson"
+  },
+  "plugins": [
+    {
+      "name": "video-humanizer",
+      "source": "./",
+      "description": "Web hero cinema and deterministic code-drawn video production skill without AI motion slop"
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="__LANG__" data-format="video-humanizer/storyboard@1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="generator" content="video-humanizer build-video-storyboard.mjs">
+<title>__TITLE__</title>
+<style>
+:root {
+  --bg: #101216;
+  --panel: #171a20;
+  --panel-2: #1e222a;
+  --ink: #f3f5f8;
+  --ink-2: #c3c9d4;
+  --muted: #8a93a3;
+  --line: #2a303b;
+  --accent: #38bdf8;
+  --accent-ink: #06131c;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --sans: "Hiragino Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.65 var(--sans); }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 7px 13px; font-weight: 600; }
+button:hover { border-color: var(--ink-2); }
+.wrap { width: min(1360px, 100% - 32px); margin-inline: auto; }
+.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 18px 0; }
+.top__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1.4 var(--mono); padding: 4px 10px; border-radius: 999px; background: rgb(52 211 153 / 0.14); color: var(--ok); border: 1px solid rgb(52 211 153 / 0.36); }
+.top h1 { font-size: clamp(18px, 2vw, 24px); margin-top: 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 6px; }
+.tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 9px; background: var(--panel); }
+.tab[aria-selected="true"] { border-color: var(--accent); background: rgb(56 189 248 / 0.14); color: #fff; }
+.tab code { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr); gap: 20px; padding: 14px 0 40px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+.stage-wrap { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #07080a; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.stage-wrap canvas { width: 100%; height: 100%; display: block; }
+.overlay { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; padding: 6%; text-align: center; transition: opacity 280ms ease, filter 280ms ease; }
+.overlay__h { font-size: clamp(20px, 3vw, 40px); font-weight: 600; letter-spacing: 0.04em; color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / 0.65); }
+.overlay__logo { max-width: min(56%, 420px); max-height: 96px; width: auto; height: auto; filter: drop-shadow(0 4px 20px rgb(0 0 0 / 0.65)); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.controls input[type="range"] { flex: 1 1 200px; accent-color: var(--accent); }
+.tc { font-family: var(--mono); font-size: 13px; color: var(--ink-2); min-width: 96px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.beats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.beat { text-align: left; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; display: grid; gap: 4px; }
+.beat[data-active="true"] { border-color: var(--accent); background: rgb(56 189 248 / 0.1); }
+.beat__t { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.beat__n { font-size: 13px; color: var(--ink-2); font-weight: 400; }
+.meta-list { display: grid; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.meta-list div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.meta-list dt { color: var(--muted); }
+.meta-list dd { margin: 0; font-weight: 600; text-align: right; }
+.guard { border-left: 3px solid var(--warn); background: rgb(251 191 36 / 0.1); padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 13px; color: #fde68a; }
+.ref-media { aspect-ratio: 16 / 9; width: 100%; background: #07080a; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.ref-media video, .ref-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.thumbs figure { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #07080a; }
+details.prompt { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--panel-2); }
+details.prompt summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+details.prompt pre { white-space: pre-wrap; font: 12px/1.6 var(--mono); color: var(--ink-2); margin-top: 8px; }
+.approve-box { display: grid; gap: 10px; }
+.radios { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: pointer; }
+.pill:has(input:checked) { border-color: var(--ok); background: rgb(52 211 153 / 0.12); }
+textarea { width: 100%; min-height: 72px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+.status { font-size: 13px; color: var(--ok); min-height: 1.4em; }
+@media (width <= 960px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .overlay { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top__row">
+      <span class="badge" data-i18n="zero_credit"></span>
+      <div class="controls">
+        <button type="button" id="export-copy" class="btn-primary" data-i18n="copy_md"></button>
+        <button type="button" id="export-json" data-i18n="save_json"></button>
+      </div>
+    </div>
+    <h1 id="doc-title"></h1>
+    <p class="status" id="export-status" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" id="shot-tabs"></div>
+  <div class="grid">
+    <section class="card" aria-labelledby="stage-heading">
+      <div class="top__row">
+        <div>
+          <h2 id="stage-heading"></h2>
+          <p id="stage-sub" style="color:var(--muted);font-size:13px"></p>
+        </div>
+        <button type="button" class="btn-toggle" id="toggle-guides" data-toggle-guides aria-pressed="true" data-i18n="guides_btn"></button>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="animatic" width="1280" height="720"></canvas>
+        <div class="overlay" id="html-overlay"></div>
+      </div>
+      <div class="controls">
+        <button type="button" id="play-btn" class="btn-primary" data-i18n="pause"></button>
+        <span class="tc" id="timecode">0.0s / 6.0s</span>
+        <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Timecode">
+      </div>
+      <div class="beats" id="beats"></div>
+      <p class="guard" id="geometry-guard"></p>
+    </section>
+
+    <aside class="card">
+      <h3 data-i18n="ref_head"></h3>
+      <div class="ref-media" id="ref-media"></div>
+      <dl class="meta-list" id="shot-meta"></dl>
+      <div class="thumbs" id="keyframes"></div>
+      <details class="prompt" id="prompt-box">
+        <summary data-i18n="prompt_head"></summary>
+        <pre id="prompt-text"></pre>
+      </details>
+      <div class="approve-box">
+        <h3 data-i18n="signoff_head"></h3>
+        <div class="radios" id="decision-radios"></div>
+        <textarea id="shot-note" data-i18n-placeholder="note_ph"></textarea>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script type="application/json" id="video-storyboard-data">__VIDEO_STORYBOARD_DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('video-storyboard-data').textContent);
+  const I18N = {
+    ja: {
+      zero_credit: 'PASS 1 動く絵コンテ｜動画クレジット消費 0',
+      copy_md: '合意結果をコピー', save_json: 'JSON を保存',
+      guides_btn: '動きベクトル・静止域ガイド',
+      play: '再生', pause: '一時停止',
+      ref_head: 'カタログ参照スタイルと確定前キーフレーム',
+      prompt_head: '本生成プロンプト骨格（Pass 2 用）',
+      signoff_head: 'このカットの生成前ジャッジ',
+      approve: 'この造形・軌道で本生成へ進む', revise: '構図・動きを修正する',
+      note_ph: '宇宙船の形、配色、軌道、動かす範囲（10〜20%）への指定があれば記入',
+      m_style: 'スタイル型', m_mode: '運動モード', m_dur: '尺・ループ', m_frozen: '静止域 / 運動域', m_overlay: 'HTML 重ね要素（非焼込）',
+      kf_start: '開始キーフレーム', kf_tail: '終端キーフレーム (--tail)',
+      copied: 'クリップボードにコピーしました。チャットへそのまま貼り付けてください。',
+      saved: 'storyboard.approval.json を保存しました。',
+      loop_yes: 'シームレスループ', loop_no: 'ワンショット終端定着',
+    },
+    en: {
+      zero_credit: 'PASS 1 MOVING STORYBOARD | 0 VIDEO CREDITS SPENT',
+      copy_md: 'Copy Sign-Off Markdown', save_json: 'Save JSON',
+      guides_btn: 'Motion Vectors & Frozen Zone',
+      play: 'Play', pause: 'Pause',
+      ref_head: 'Catalog Style Reference & Keyframes',
+      prompt_head: 'Pass-2 Prompt Skeleton',
+      signoff_head: 'Pre-Generation Sign-Off',
+      approve: 'Approve shape & trajectory for Pass 2', revise: 'Request revision',
+      note_ph: 'Notes on subject shape, palette, trajectory, or 10-20% moving zone',
+      m_style: 'Style ID', m_mode: 'Motion mode', m_dur: 'Duration / Loop', m_frozen: 'Frozen / Moving split', m_overlay: 'HTML overlay (unburned)',
+      kf_start: 'Start keyframe', kf_tail: 'Tail keyframe (--tail)',
+      copied: 'Copied to clipboard. Paste directly into chat.',
+      saved: 'Saved storyboard.approval.json.',
+      loop_yes: 'Seamless loop', loop_no: 'One-shot resolve',
+    },
+  };
+  const L = I18N[DATA.lang] ? DATA.lang : 'ja';
+  const t = (k) => I18N[L][k] || k;
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
+  document.getElementById('doc-title').textContent = DATA.title;
+
+  const shots = DATA.shots || [];
+  const decisions = Object.fromEntries(shots.map((s) => [s.id, { status: 'approved', note: '' }]));
+  const images = new Map();
+  function loadImg(src) {
+    if (!src) return null;
+    if (images.has(src)) return images.get(src);
+    const img = new Image();
+    img.src = src;
+    images.set(src, img);
+    return img;
+  }
+  for (const s of shots) { loadImg(s.startImage); loadImg(s.tailImage); loadImg(s.refPoster); }
+
+  let activeIdx = 0;
+  let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let guides = true;
+  let elapsed = 0;
+  let lastTs = performance.now();
+
+  const canvas = document.getElementById('animatic');
+  const ctx = canvas.getContext('2d');
+  const overlay = document.getElementById('html-overlay');
+  const playBtn = document.getElementById('play-btn');
+  const scrub = document.getElementById('scrubber');
+  const tcEl = document.getElementById('timecode');
+
+  function coverDraw(img, extraTransform) {
+    const cw = canvas.width, ch = canvas.height;
+    ctx.save();
+    if (extraTransform) extraTransform(cw, ch);
+    if (img && img.complete && img.naturalWidth > 0) {
+      const ir = img.naturalWidth / img.naturalHeight;
+      const cr = cw / ch;
+      let dw = cw, dh = ch;
+      if (ir > cr) { dh = ch; dw = ch * ir; } else { dw = cw; dh = cw / ir; }
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, cw, ch);
+      g.addColorStop(0, '#141c2b');
+      g.addColorStop(1, '#090b10');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cw, ch);
+    }
+    ctx.restore();
+  }
+
+  function drawArrow(x1, y1, x2, y2, color) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 11 * Math.cos(ang - 0.42), y2 - 11 * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - 11 * Math.cos(ang + 0.42), y2 - 11 * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderFrame(shot, p) {
+    const cw = canvas.width, ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+    const startImg = loadImg(shot.startImage) || loadImg(shot.refPoster);
+    const tailImg = loadImg(shot.tailImage);
+    const z = shot.movingZone || { x: 0.12, y: 0.42, w: 0.76, h: 0.42 };
+    const zx = z.x * cw, zy = z.y * ch, zw = z.w * cw, zh = z.h * ch;
+    const mode = shot.motionMode;
+    const smooth = p * p * (3 - 2 * p);
+
+    if (mode === 'roll-90') {
+      const angle = (smooth * Math.PI) / 2;
+      coverDraw(startImg, (w, h) => {
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(angle);
+        ctx.scale(1.42, 1.42);
+        ctx.translate(-w / 2, -h / 2);
+      });
+    } else if (mode === 'pullback') {
+      const sc = 1.82 - 0.82 * smooth;
+      coverDraw(startImg, (w, h) => {
+        ctx.translate(w / 2, h / 2);
+        ctx.scale(sc, sc);
+        ctx.translate(-w / 2, -h / 2);
+      });
+    } else if (mode === 'portal-dolly') {
+      const sc = 1 + 0.72 * smooth;
+      coverDraw(startImg, (w, h) => {
+        ctx.translate(w / 2, h / 2);
+        ctx.scale(sc, sc);
+        ctx.translate(-w / 2, -h / 2);
+      });
+      if (tailImg && tailImg.complete && tailImg.naturalWidth > 0 && smooth > 0.35) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, (smooth - 0.35) / 0.5);
+        coverDraw(tailImg);
+        ctx.restore();
+      }
+    } else if (mode === 'light-sweep-morph' || mode === 'snaplock') {
+      coverDraw(startImg);
+      const sweepX = cw * (-0.15 + 1.3 * smooth);
+      if (tailImg && tailImg.complete && tailImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, Math.max(0, sweepX), ch);
+        ctx.clip();
+        coverDraw(tailImg);
+        ctx.restore();
+      }
+      const lg = ctx.createLinearGradient(sweepX - 90, 0, sweepX + 90, 0);
+      lg.addColorStop(0, 'rgba(56,189,248,0)');
+      lg.addColorStop(0.5, 'rgba(224,242,254,0.68)');
+      lg.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(sweepX - 90, 0, 180, ch);
+    } else if (mode === 'slingshot-contrail') {
+      coverDraw(p > 0.68 && tailImg && tailImg.complete && tailImg.naturalWidth > 0 ? tailImg : startImg);
+      ctx.save();
+      const pts = [
+        [0.14 * cw, 0.24 * ch],
+        [0.78 * cw, 0.32 * ch],
+        [0.24 * cw, 0.68 * ch],
+        [0.88 * cw, 0.76 * ch],
+      ];
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.86)';
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      const segs = Math.max(2, Math.floor(smooth * 60));
+      for (let i = 0; i <= segs; i++) {
+        const u = (i / 60);
+        const seg = u < 0.33 ? [pts[0], pts[1], u / 0.33] : u < 0.66 ? [pts[1], pts[2], (u - 0.33) / 0.33] : [pts[2], pts[3], (u - 0.66) / 0.34];
+        const x = seg[0][0] + (seg[1][0] - seg[0][0]) * Math.min(1, seg[2]);
+        const y = seg[0][1] + (seg[1][1] - seg[0][1]) * Math.min(1, seg[2]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      // living-still, flowing-world, stage-entry-loop: locked camera + unmistakable localized wave/cloud motion inside movingZone
+      coverDraw(startImg);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(zx, zy, zw, zh);
+      ctx.clip();
+      const strips = 18;
+      const sh = zh / strips;
+      for (let i = 0; i < strips; i++) {
+        const sy = zy + i * sh;
+        const phase = p * Math.PI * 2 + i * 0.55;
+        const dx = Math.sin(phase) * (mode === 'flowing-world' ? 22 : 11);
+        ctx.drawImage(canvas, zx, sy, zw, sh, zx + dx, sy, zw, sh);
+      }
+      for (let i = 0; i < 9; i++) {
+        const rx = zx + ((i * 0.13 + p * (mode === 'flowing-world' ? 0.55 : 0.25)) % 1) * zw;
+        const ry = zy + ((i * 0.29 + 0.14) % 0.82) * zh;
+        const rw = mode === 'flowing-world' ? 150 : 76;
+        const rg = ctx.createRadialGradient(rx, ry, 2, rx, ry, rw);
+        rg.addColorStop(0, 'rgba(224, 242, 254, 0.34)');
+        rg.addColorStop(1, 'rgba(224, 242, 254, 0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(rx - rw, ry - rw, rw * 2, rw * 2);
+      }
+      ctx.restore();
+    }
+
+    if (guides) {
+      ctx.save();
+      if (mode === 'roll-90' || mode === 'portal-dolly' || mode === 'pullback') {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cw / 2, ch / 2, Math.min(cw, ch) * 0.28, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(cw / 2 - 40, ch / 2, cw / 2 + 40, ch / 2, '#38bdf8');
+        drawArrow(cw / 2, ch / 2 - 40, cw / 2, ch / 2 + 40, '#38bdf8');
+      } else {
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.9)';
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(zx, zy, zw, zh);
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(6, 19, 28, 0.82)';
+        ctx.fillRect(zx + 8, zy + 8, Math.min(zw - 16, 340), 28);
+        ctx.fillStyle = '#34d399';
+        ctx.font = '700 14px ui-monospace, SFMono-Regular, monospace';
+        ctx.fillText(z.label || 'MOVING ZONE (10-25%)', zx + 16, zy + 27);
+        ctx.fillStyle = 'rgba(6, 19, 28, 0.82)';
+        ctx.fillRect(18, 18, 320, 28);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText(shot.frozenLabel || 'FROZEN TRIPOD ZONE (75-90%)', 26, 37);
+        for (let k = 0; k < 3; k++) {
+          const ay = zy + zh * (0.26 + k * 0.24);
+          const ax = zx + zw * (0.18 + ((p * 0.5 + k * 0.2) % 0.45));
+          drawArrow(ax, ay, ax + 68, ay, '#38bdf8');
+        }
+      }
+      ctx.restore();
+    }
+
+    const ov = shot.overlay || {};
+    const appear = typeof ov.appearAt === 'number' ? ov.appearAt : 0.45;
+    const vis = (ov.headline || ov.logoSrc) ? Math.max(0, Math.min(1, (p - appear) / 0.18)) : 0;
+    overlay.style.opacity = String(vis);
+    overlay.style.filter = `blur(${((1 - vis) * 8).toFixed(1)}px)`;
+    const curSec = elapsed.toFixed(1);
+    tcEl.textContent = `${curSec}s / ${shot.duration.toFixed(1)}s`;
+    scrub.value = String(Math.round(p * 1000));
+    for (const b of document.querySelectorAll('[data-beat-idx]')) {
+      const idx = Number(b.dataset.beatIdx);
+      const bt = shot.beats[idx];
+      const nextT = shot.beats[idx + 1] ? shot.beats[idx + 1].t : shot.duration + 0.01;
+      b.dataset.active = String(elapsed >= bt.t && elapsed < nextT);
+    }
+  }
+
+  function selectShot(idx) {
+    activeIdx = idx;
+    elapsed = 0;
+    const s = shots[idx];
+    for (const tab of document.querySelectorAll('[data-shot-tab]')) {
+      tab.setAttribute('aria-selected', String(Number(tab.dataset.shotTab) === idx));
+    }
+    document.getElementById('stage-heading').textContent = `${s.slot ? `${s.slot} — ` : ''}${s.title}`;
+    document.getElementById('stage-sub').textContent = `${s.styleId} · ${s.styleName}`;
+    overlay.replaceChildren();
+    if (s.overlay && s.overlay.logoSrc) {
+      const img = document.createElement('img');
+      img.className = 'overlay__logo';
+      img.src = s.overlay.logoSrc;
+      img.alt = s.overlay.headline || 'Brand logo';
+      overlay.append(img);
+    } else if (s.overlay && s.overlay.headline) {
+      const h2 = document.createElement('p');
+      h2.className = 'overlay__h';
+      h2.textContent = s.overlay.headline;
+      overlay.append(h2);
+    }
+    const beatsEl = document.getElementById('beats');
+    beatsEl.replaceChildren(...s.beats.map((b, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'beat';
+      btn.dataset.beatIdx = String(i);
+      const tt = document.createElement('span');
+      tt.className = 'beat__t';
+      tt.textContent = b.label || `${b.t.toFixed(1)}s`;
+      const nn = document.createElement('span');
+      nn.className = 'beat__n';
+      nn.textContent = b.note;
+      btn.append(tt, nn);
+      btn.addEventListener('click', () => { elapsed = b.t; renderFrame(s, Math.min(1, elapsed / s.duration)); });
+      return btn;
+    }));
+    document.getElementById('geometry-guard').textContent = s.geometryNote;
+
+    const refEl = document.getElementById('ref-media');
+    refEl.replaceChildren();
+    if (s.refVideo) {
+      const v = document.createElement('video');
+      v.src = s.refVideo;
+      if (s.refPoster) v.poster = s.refPoster;
+      v.autoplay = true;
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      refEl.append(v);
+    } else if (s.refPoster) {
+      const im = document.createElement('img');
+      im.src = s.refPoster;
+      im.alt = `${s.styleId} reference`;
+      refEl.append(im);
+    }
+
+    const meta = document.getElementById('shot-meta');
+    meta.replaceChildren();
+    for (const [k, val] of [
+      [t('m_style'), `${s.styleId} (${s.tier})`],
+      [t('m_mode'), s.motionMode],
+      [t('m_dur'), `${s.duration}s · ${s.loop ? t('loop_yes') : t('loop_no')}`],
+      [t('m_frozen'), s.frozenSplit],
+      [t('m_overlay'), (s.overlay && (s.overlay.headline || s.overlay.logoSrc)) ? (s.overlay.headline || 'Official Logo') : 'None'],
+    ]) {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = val;
+      row.append(dt, dd);
+      meta.append(row);
+    }
+
+    const kf = document.getElementById('keyframes');
+    kf.replaceChildren();
+    for (const [label, src] of [[t('kf_start'), s.startImage || s.refPoster], [t('kf_tail'), s.tailImage]].filter(([, x]) => x)) {
+      const fig = document.createElement('figure');
+      const im = document.createElement('img'); im.src = src; im.alt = label;
+      const cap = document.createElement('figcaption'); cap.textContent = label;
+      fig.append(im, cap);
+      kf.append(fig);
+    }
+    document.getElementById('prompt-text').textContent = s.prompt || '';
+
+    const rad = document.getElementById('decision-radios');
+    rad.replaceChildren();
+    for (const [val, label] of [['approved', t('approve')], ['changes_requested', t('revise')]]) {
+      const lb = document.createElement('label');
+      lb.className = 'pill';
+      const inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'shot-decision';
+      inp.value = val;
+      inp.checked = decisions[s.id].status === val;
+      inp.addEventListener('change', () => { decisions[s.id].status = val; });
+      const sp = document.createElement('span'); sp.textContent = label;
+      lb.append(inp, sp);
+      rad.append(lb);
+    }
+    const noteArea = document.getElementById('shot-note');
+    noteArea.value = decisions[s.id].note || '';
+    noteArea.oninput = () => { decisions[s.id].note = noteArea.value; };
+    renderFrame(s, 0);
+  }
+
+  const tabsEl = document.getElementById('shot-tabs');
+  shots.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.role = 'tab';
+    b.className = 'tab';
+    b.dataset.shotTab = String(i);
+    const c = document.createElement('code'); c.textContent = s.styleId;
+    const sp = document.createElement('span'); sp.textContent = `${s.slot ? `${s.slot}: ` : ''}${s.title}`;
+    b.append(c, sp);
+    b.addEventListener('click', () => selectShot(i));
+    tabsEl.append(b);
+  });
+
+  playBtn.textContent = playing ? t('pause') : t('play');
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? t('pause') : t('play');
+    lastTs = performance.now();
+  });
+  document.getElementById('toggle-guides').addEventListener('click', (e) => {
+    guides = !guides;
+    e.currentTarget.setAttribute('aria-pressed', String(guides));
+    if (shots[activeIdx]) renderFrame(shots[activeIdx], Math.min(1, elapsed / shots[activeIdx].duration));
+  });
+  scrub.addEventListener('input', () => {
+    const s = shots[activeIdx];
+    if (!s) return;
+    elapsed = (Number(scrub.value) / 1000) * s.duration;
+    renderFrame(s, Number(scrub.value) / 1000);
+  });
+
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastTs) / 1000);
+    lastTs = now;
+    const s = shots[activeIdx];
+    if (s && playing) {
+      elapsed += dt;
+      if (elapsed >= s.duration) elapsed = s.loop ? (elapsed % s.duration) : 0;
+      renderFrame(s, Math.min(1, elapsed / s.duration));
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function exportPayload() {
+    return {
+      format: 'video-humanizer/storyboard-approval@1',
+      title: DATA.title,
+      reviewedAt: new Date().toISOString(),
+      creditsSpent: 0,
+      shots: shots.map((s) => ({
+        id: s.id,
+        slot: s.slot,
+        styleId: s.styleId,
+        motionMode: s.motionMode,
+        status: decisions[s.id].status,
+        note: decisions[s.id].note.trim(),
+      })),
+    };
+  }
+  function toMarkdown(p) {
+    const lines = [`# Pass 1 Video Storyboard Sign-Off: ${p.title}`, '', `- Reviewed at: ${p.reviewedAt}`, '- Video credits spent: 0', ''];
+    for (const s of p.shots) {
+      lines.push(`## ${s.id} (${s.styleId} · ${s.motionMode}): ${s.status}`);
+      if (s.note) lines.push(s.note);
+      lines.push('');
+    }
+    return lines.join('\n');
+  }
+  const statusEl = document.getElementById('export-status');
+  document.getElementById('export-copy').addEventListener('click', async () => {
+    const md = toMarkdown(exportPayload());
+    try { await navigator.clipboard.writeText(md); } catch { /* fallback omitted */ }
+    statusEl.textContent = t('copied');
+  });
+  document.getElementById('export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(exportPayload(), null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'storyboard.approval.json';
+    a.click();
+    statusEl.textContent = t('saved');
+  });
+
+  if (shots.length) selectShot(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

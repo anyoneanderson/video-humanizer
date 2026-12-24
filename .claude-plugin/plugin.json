@@ -1,0 +1,9 @@
+{
+  "name": "video-humanizer",
+  "description": "Direct, render and inspect Web hero videos (entry.mp4 -> seamless idle.mp4 + poster.jpg) and deterministic UI/brand motion without AI motion slop, combining window.renderAt(t) Chrome+ffmpeg, headless Blender 3D loops, and Veo 3.1 / Kling first-and-last-frame cinema.",
+  "version": "0.1.0",
+  "author": {
+    "name": "T. Anderson"
+  },
+  "license": "MIT"
+}
