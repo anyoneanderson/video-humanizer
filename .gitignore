@@ -1,6 +1,11 @@
-node_modules/
 .DS_Store
+node_modules/
+_site/
 _output/
+.specs/
+.handover/
+handover.md
+*.log
 *.mp4
 *.webm
-!skills/video-humanizer/references/assets/*.mp4
+!skills/video-humanizer/references/styles/*/*.mp4
