@@ -119,7 +119,12 @@ try {
   }
 
   const hostUser = (() => { try { return userInfo().username; } catch { return ''; } })();
-  const leakTokens = ['/Users/', '/home/', ...(hostUser && hostUser.length >= 4 ? [hostUser] : [])];
+  const CI_GENERIC_USERS = new Set(['runner', 'root', 'node', 'ubuntu', 'admin', 'user', 'codespace']);
+  const leakTokens = [
+    '/Users/',
+    '/home/',
+    ...(hostUser && hostUser.length >= 4 && !CI_GENERIC_USERS.has(hostUser.toLowerCase()) ? [hostUser] : []),
+  ];
   const leakRe = new RegExp(leakTokens.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
   for (const rel of ['SKILL.md', ...requiredFiles]) {
     const txt = readFileSync(join(SKILL_DIR, rel), 'utf8');
